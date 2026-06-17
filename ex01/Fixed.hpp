@@ -6,19 +6,16 @@
 class Fixed
 {
 public:
-    // Orthodox Canonical Form
     Fixed();
     Fixed(const Fixed &other);
     Fixed &operator=(const Fixed &other);
     ~Fixed();
 
-    // Nuevos constructores ex01
-    Fixed(const int value);         // Convierte int a fixed-point
-    Fixed(const float value);       // Convierte float a fixed-point
+    Fixed(const int value);
+    Fixed(const float value);
 
-    // Conversiones ex01
-    float   toFloat(void) const;    // fixed-point → float
-    int     toInt(void) const;      // fixed-point → int
+    float   toFloat(void) const;
+    int     toInt(void) const;
 
     int     getRawBits(void) const;
     void    setRawBits(int const raw);
@@ -28,7 +25,6 @@ private:
     static const int    _bits = 8;
 };
 
-// Sobrecarga del operador << para imprimir Fixed directamente
 std::ostream &operator<<(std::ostream &out, const Fixed &fixed);
 
 #endif
